@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RDS EVENTS | Premium Catering Services</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #fff8ef;
+      color: #333;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #ffb84d, #ff8c00);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+      max-width: 80px;
+      margin-right: 10px;
+    }
+
+    .logo h1 {
+      color: #fff;
+      font-size: 1.6em;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      gap: 20px; /* Increased gap value */
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      white-space: nowrap;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.2);
+      border-radius: 5px;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: #fff;
+      margin: 4px 0;
+      transition: 0.3s;
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 10%;
+    }
+
+    h2 {
+      color: #e67300;
+      margin-bottom: 20px;
+    }
+
+    /* Cards */
+    .packages, .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .veg {
+      border-left: 8px solid #3bb143;
+    }
+
+    .nonveg {
+      border-left: 8px solid #d12f2f;
+    }
+
+    .veg::before {
+      content: "🥦 ";
+    }
+
+    .nonveg::before {
+      content: "🍗 ";
+    }
+
+    .book-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #ff8c00;
+      color: #fff;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    .book-btn:hover {
+      background: #e67300;
+    }
+
+    .whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25D366;
+      color: white;
+      font-size: 28px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .whatsapp:hover {
+      transform: scale(1.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      nav a {
+        margin: 5px 0;
+        padding: 10px;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="RDS_Logo-removebg-preview.png" alt="RDS EVENTS Logo">
+      <h1>RDS EVENTS</h1>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <nav id="navbar">
+      <a href="#home">Home</a>
+      <a href="#packages">Packages</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <section id="home">
+    <h2>Welcome to RDS Events</h2>
+    <p>Elegant catering experience for all your occasions.</p>
+  </section>
+  <section id="packages">
+    <h2>Our Packages</h2>
+    <div class="packages">
+      <div class="card veg">
+        <h3>Veg Package - ₹1300</h3>
+        <ul>
+          <li>Rice & Soup</li>
+          <li>3 Live Counters</li>
+          <li>Desserts & Beverages</li>
+        </ul>
+        <a href="https://wa.me/919523885567" class="book-btn" target="_blank">Book Now</a>
+      </div>
+      <div class="card nonveg">
+        <h3>Non-Veg Package - ₹1500</h3>
+        <ul>
+          <li>Rice & Soup</li>
+          <li>2 Live Counters + 1 Non-Veg Counter</li>
+          <li>Desserts & Beverages</li>
+        </ul>
+        <a href="https://wa.me/919523885567" class="book-btn" target="_blank">Book Now</a>
+      </div>
+    </div>
+  </section>
+  <section id="menu">
+    <h2>Event Menu</h2>
+    <div class="menu">
+      <div class="card veg">
+        <h3>Veg Items</h3>
+        <ul>
+          <li>Paneer Tikka</li>
+          <li>Veg Manchurian</li>
+          <li>Dal Makhani</li>
+          <li>Mix Veg Curry</li>
+        </ul>
+      </div>
+      <div class="card nonveg">
+        <h3>Non-Veg Items</h3>
+        <ul>
+          <li>Butter Chicken</li>
+          <li>Chicken Biryani</li>
+          <li>Mutton Rogan Josh</li>
+          <li>Fish Fry</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: info@rdsevents.com | Phone: +91 98765 43210</p>
+  </section>
+  <a href="https://wa.me/919523885567" class="whatsapp" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <script>
+    function toggleMenu() {
+      document.getElementById('navbar').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
